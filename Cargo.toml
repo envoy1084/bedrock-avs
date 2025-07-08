@@ -8,20 +8,31 @@ version = "0.1.0"
 edition = "2021"
 
 [workspace.dependencies]
+# Alloy Ethereum
 alloy = { version = "1.0.17", features = ["full"] }
 alloy-primitives = { version = "1", features = ["rlp", "serde", "std"] }
 alloy-sol-types = { version = "1" }
 
+# Risc Zero Dependencies
 risc0-steel = { git = "https://github.com/risc0/risc0-ethereum", branch = "release-2.1" }
 risc0-build = "2.1"
 risc0-zkvm = "2.1"
 risc0-build-ethereum = "2.1"
+
+# Web Server Dependencies
+axum = "0.8.4"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
 anyhow = "1.0"
-clap = { version = "4.5", features = ["derive", "env"] }
+url = "2.5.4"
+dotenvy = "0.15"
+tower-http = { version = "0.6.6", features = ["trace"] }
+
+# Bedrock Programs
 bedrock-programs = { path = "crates/programs" }
-tokio = { version = "1.39", features = ["full"] }
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-url = { version = "2.5" }
 
 [profile.dev]
 opt-level = 3
