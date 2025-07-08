@@ -1,0 +1,3 @@
+{
+	"rust-analyzer.linkedProjects": ["Cargo.toml", "programs/guest/Cargo.toml"]
+}
