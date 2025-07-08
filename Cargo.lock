@@ -1422,6 +1422,7 @@ name = "bedrock-programs"
 version = "0.1.0"
 dependencies = [
  "risc0-build",
+ "risc0-build-ethereum",
 ]
 
 [[package]]
@@ -4790,6 +4791,20 @@ dependencies = [
  "serde_json",
  "stability",
  "tempfile",
+]
+
+[[package]]
+name = "risc0-build-ethereum"
+version = "2.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9cdb18356de486112b9734b829ea982a943bce7a391711fa0aa76eb287e2b199"
+dependencies = [
+ "anyhow",
+ "bytemuck",
+ "hex",
+ "risc0-build",
+ "risc0-zkp",
+ "risc0-zkvm",
 ]
 
 [[package]]
