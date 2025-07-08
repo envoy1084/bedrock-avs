@@ -1,3 +1,12 @@
 {
-	"rust-analyzer.linkedProjects": ["Cargo.toml", "programs/guest/Cargo.toml"]
+	"rust-analyzer.linkedProjects": [
+		"Cargo.toml", // Default Workspace Project
+		"crates/programs/guest/Cargo.toml" // Risc Zero Programs
+	],
+	"solidity.packageDefaultDependenciesContractsDirectory": "src",
+	"solidity.packageDefaultDependenciesDirectory": "dependencies",
+	"editor.formatOnSave": true,
+	"[solidity]": {
+		"editor.defaultFormatter": "JuanBlanco.solidity"
+	}
 }

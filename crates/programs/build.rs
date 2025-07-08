@@ -3,8 +3,8 @@ use std::collections::HashMap;
 use risc0_build::{embed_methods_with_options, GuestOptionsBuilder};
 use risc0_build_ethereum::generate_solidity_files;
 
-const SOLIDITY_IMAGE_ID_PATH: &str = "../contracts/src/ImageID.sol";
-const SOLIDITY_ELF_PATH: &str = "../contracts/src/Elf.sol";
+const SOLIDITY_IMAGE_ID_PATH: &str = "../../contracts/src/ImageID.sol";
+const SOLIDITY_ELF_PATH: &str = "../../contracts/src/Elf.sol";
 
 fn main() {
     let builder = GuestOptionsBuilder::default();
