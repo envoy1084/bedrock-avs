@@ -1,5 +1,5 @@
 [package]
-name = "host"
+name = "core"
 version = "0.1.0"
 edition = "2021"
 
@@ -11,6 +11,7 @@ bedrock-programs = { workspace = true }
 
 risc0-steel = { workspace = true, features = ["host"] }
 risc0-zkvm = { workspace = true }
+risc0-ethereum-contracts = { workspace = true }
 
 anyhow = { workspace = true }
 tokio = { workspace = true }
