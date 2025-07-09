@@ -1,5 +1,6 @@
 use std::{env, net::SocketAddr, sync::Arc};
 
+use anyhow::Context;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -8,6 +9,8 @@ pub struct Config {
     pub port: u16,
     pub private_key: String,
     pub othentic_client_rpc_address: String,
+    pub remote_proving: bool,
+    pub rpc_url: String,
 }
 
 impl Config {
@@ -21,9 +24,17 @@ impl Config {
                 .ok()
                 .and_then(|p| p.parse().ok())
                 .unwrap_or(3000),
-            private_key: env::var("EXECUTOR_PRIVATE_KEY").unwrap_or_else(|_| "0x".into()),
+            private_key: env::var("EXECUTOR_PRIVATE_KEY")
+                .context("EXECUTOR_PRIVATE_KEY is not set")
+                .unwrap(),
             othentic_client_rpc_address: env::var("OTHENTIC_CLIENT_RPC_ADDRESS")
-                .unwrap_or_else(|_| "http://127.0.0.1:8545".into()),
+                .context("OTHENTIC_CLIENT_RPC_ADDRESS is not set")
+                .unwrap(),
+            remote_proving: env::var("REMOTE_PROVING")
+                .ok()
+                .and_then(|p| p.parse().ok())
+                .unwrap_or(false),
+            rpc_url: env::var("RPC_URL").context("RPC_URL is not set").unwrap(),
         }
     }
 

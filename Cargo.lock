@@ -1928,7 +1928,6 @@ dependencies = [
  "alloy-sol-types",
  "anyhow",
  "bedrock-programs",
- "dotenvy",
  "risc0-ethereum-contracts",
  "risc0-steel",
  "risc0-zkvm",

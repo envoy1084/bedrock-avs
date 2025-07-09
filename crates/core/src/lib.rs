@@ -1,3 +1,4 @@
+pub mod config;
 mod handlers;
 pub mod models;
 mod types;
@@ -8,18 +9,19 @@ use risc0_steel::host::BlockNumberOrTag;
 use risc0_zkvm::Receipt;
 use tracing_subscriber::EnvFilter;
 
+use config::Config;
 use handlers::account_info::handle_account_info_request;
 use models::{BedrockOperationType, BedrockRequest, BedrockResponse};
-use utils::config::Config;
 use utils::env::{create_env, CreateEnvParams};
 
 #[tokio::main]
-pub async fn handle_bedrock_request(request: BedrockRequest) -> Result<(BedrockResponse, Receipt)> {
+pub async fn handle_bedrock_request(
+    request: BedrockRequest,
+    config: Config,
+) -> Result<(BedrockResponse, Receipt)> {
     tracing_subscriber::fmt()
         .with_env_filter(EnvFilter::from_default_env())
         .init();
-
-    let config = Config::from_env();
 
     let env = create_env(CreateEnvParams {
         rpc_url: config.rpc_url(),

@@ -5,7 +5,7 @@ use bedrock_core::{
     models::{BedrockRequest, BedrockResponse},
 };
 
-use crate::handlers::send_task::send_task;
+use crate::{config::Config, handlers::send_task::send_task};
 
 pub fn routes() -> Router {
     Router::new().route("/task/execute", post(execute_task_handler))
@@ -17,7 +17,16 @@ async fn execute_task_handler(
     let payload = Json(payload);
     let request = payload.0;
 
-    let (mut response, receipt) = handle_bedrock_request(request).unwrap();
+    let config = Config::from_env();
+
+    let (mut response, receipt) = handle_bedrock_request(
+        request,
+        bedrock_core::config::Config {
+            remote_proving: config.remote_proving,
+            rpc_url: config.rpc_url,
+        },
+    )
+    .unwrap();
 
     let mut proof_of_task = hex::encode(serde_json::to_vec(&receipt).unwrap());
 
