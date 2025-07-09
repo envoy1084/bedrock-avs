@@ -57,7 +57,7 @@ dependencies = [
  "alloy-genesis 0.15.11",
  "alloy-network 0.15.11",
  "alloy-provider 0.15.11",
- "alloy-pubsub",
+ "alloy-pubsub 0.15.11",
  "alloy-rpc-client 0.15.11",
  "alloy-rpc-types 0.15.11",
  "alloy-serde 0.15.11",
@@ -65,8 +65,8 @@ dependencies = [
  "alloy-signer-local 0.15.11",
  "alloy-transport 0.15.11",
  "alloy-transport-http 0.15.11",
- "alloy-transport-ipc",
- "alloy-transport-ws",
+ "alloy-transport-ipc 0.15.11",
+ "alloy-transport-ws 0.15.11",
 ]
 
 [[package]]
@@ -82,6 +82,7 @@ dependencies = [
  "alloy-genesis 1.0.20",
  "alloy-network 1.0.20",
  "alloy-provider 1.0.20",
+ "alloy-pubsub 1.0.20",
  "alloy-rpc-client 1.0.20",
  "alloy-rpc-types 1.0.20",
  "alloy-serde 1.0.17",
@@ -89,6 +90,8 @@ dependencies = [
  "alloy-signer-local 1.0.20",
  "alloy-transport 1.0.20",
  "alloy-transport-http 1.0.20",
+ "alloy-transport-ipc 1.0.20",
+ "alloy-transport-ws 1.0.20",
 ]
 
 [[package]]
@@ -192,7 +195,7 @@ dependencies = [
  "alloy-network-primitives 0.15.11",
  "alloy-primitives 1.2.1",
  "alloy-provider 0.15.11",
- "alloy-pubsub",
+ "alloy-pubsub 0.15.11",
  "alloy-rpc-types-eth 0.15.11",
  "alloy-sol-types",
  "alloy-transport 0.15.11",
@@ -214,6 +217,7 @@ dependencies = [
  "alloy-network-primitives 1.0.20",
  "alloy-primitives 1.2.1",
  "alloy-provider 1.0.20",
+ "alloy-pubsub 1.0.20",
  "alloy-rpc-types-eth 1.0.20",
  "alloy-sol-types",
  "alloy-transport 1.0.20",
@@ -569,19 +573,19 @@ dependencies = [
  "alloy-network 0.15.11",
  "alloy-network-primitives 0.15.11",
  "alloy-primitives 1.2.1",
- "alloy-pubsub",
+ "alloy-pubsub 0.15.11",
  "alloy-rpc-client 0.15.11",
- "alloy-rpc-types-anvil",
- "alloy-rpc-types-debug",
+ "alloy-rpc-types-anvil 0.15.11",
+ "alloy-rpc-types-debug 0.15.11",
  "alloy-rpc-types-eth 0.15.11",
- "alloy-rpc-types-trace",
- "alloy-rpc-types-txpool",
+ "alloy-rpc-types-trace 0.15.11",
+ "alloy-rpc-types-txpool 0.15.11",
  "alloy-signer 0.15.11",
  "alloy-sol-types",
  "alloy-transport 0.15.11",
  "alloy-transport-http 0.15.11",
- "alloy-transport-ipc",
- "alloy-transport-ws",
+ "alloy-transport-ipc 0.15.11",
+ "alloy-transport-ws 0.15.11",
  "async-stream",
  "async-trait",
  "auto_impl",
@@ -615,12 +619,19 @@ dependencies = [
  "alloy-network 1.0.20",
  "alloy-network-primitives 1.0.20",
  "alloy-primitives 1.2.1",
+ "alloy-pubsub 1.0.20",
  "alloy-rpc-client 1.0.20",
+ "alloy-rpc-types-anvil 1.0.20",
+ "alloy-rpc-types-debug 1.0.20",
  "alloy-rpc-types-eth 1.0.20",
+ "alloy-rpc-types-trace 1.0.20",
+ "alloy-rpc-types-txpool 1.0.20",
  "alloy-signer 1.0.20",
  "alloy-sol-types",
  "alloy-transport 1.0.20",
  "alloy-transport-http 1.0.20",
+ "alloy-transport-ipc 1.0.20",
+ "alloy-transport-ws 1.0.20",
  "async-stream",
  "async-trait",
  "auto_impl",
@@ -664,6 +675,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "alloy-pubsub"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08acc8843da1207a80f778bc0ac3e5dc94c2683280fa70ff3090b895d0179537"
+dependencies = [
+ "alloy-json-rpc 1.0.20",
+ "alloy-primitives 1.2.1",
+ "alloy-transport 1.0.20",
+ "bimap",
+ "futures",
+ "parking_lot",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-stream",
+ "tower",
+ "tracing",
+ "wasmtimer",
+]
+
+[[package]]
 name = "alloy-rlp"
 version = "0.3.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -693,11 +725,11 @@ checksum = "a15e30dcada47c04820b64f63de2423506c5c74f9ab59b115277ef5ad595a6fc"
 dependencies = [
  "alloy-json-rpc 0.15.11",
  "alloy-primitives 1.2.1",
- "alloy-pubsub",
+ "alloy-pubsub 0.15.11",
  "alloy-transport 0.15.11",
  "alloy-transport-http 0.15.11",
- "alloy-transport-ipc",
- "alloy-transport-ws",
+ "alloy-transport-ipc 0.15.11",
+ "alloy-transport-ws 0.15.11",
  "async-stream",
  "futures",
  "pin-project",
@@ -721,8 +753,11 @@ checksum = "c956d223a5fa7ef28af1c6ae41b77ecb95a36d686d5644ee22266f6b517615b4"
 dependencies = [
  "alloy-json-rpc 1.0.20",
  "alloy-primitives 1.2.1",
+ "alloy-pubsub 1.0.20",
  "alloy-transport 1.0.20",
  "alloy-transport-http 1.0.20",
+ "alloy-transport-ipc 1.0.20",
+ "alloy-transport-ws 1.0.20",
  "async-stream",
  "futures",
  "pin-project",
@@ -745,11 +780,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4aa10e26554ad7f79a539a6a8851573aedec5289f1f03244aad0bdbc324bfe5c"
 dependencies = [
  "alloy-primitives 1.2.1",
- "alloy-rpc-types-anvil",
- "alloy-rpc-types-engine",
+ "alloy-rpc-types-anvil 0.15.11",
+ "alloy-rpc-types-engine 0.15.11",
  "alloy-rpc-types-eth 0.15.11",
- "alloy-rpc-types-trace",
- "alloy-rpc-types-txpool",
+ "alloy-rpc-types-trace 0.15.11",
+ "alloy-rpc-types-txpool 0.15.11",
  "alloy-serde 0.15.11",
  "serde",
 ]
@@ -761,7 +796,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "99074f79ad4b188b1049807f8f96637abc3cc019fde53791906edc26bc092a57"
 dependencies = [
  "alloy-primitives 1.2.1",
+ "alloy-rpc-types-anvil 1.0.20",
+ "alloy-rpc-types-engine 1.0.20",
  "alloy-rpc-types-eth 1.0.20",
+ "alloy-rpc-types-trace 1.0.20",
+ "alloy-rpc-types-txpool 1.0.20",
  "alloy-serde 1.0.17",
  "serde",
 ]
@@ -775,6 +814,18 @@ dependencies = [
  "alloy-primitives 1.2.1",
  "alloy-rpc-types-eth 0.15.11",
  "alloy-serde 0.15.11",
+ "serde",
+]
+
+[[package]]
+name = "alloy-rpc-types-anvil"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d34231e06b5f1ad5f274a6ddb3eca8730db5eb868b70a4494a1e4b716b7fe88"
+dependencies = [
+ "alloy-primitives 1.2.1",
+ "alloy-rpc-types-eth 1.0.20",
+ "alloy-serde 1.0.17",
  "serde",
 ]
 
@@ -811,6 +862,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "alloy-rpc-types-debug"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "220aeda799891b518a171d3d640ec310bab2f4d80c3987c9ea089cedd8a67008"
+dependencies = [
+ "alloy-primitives 1.2.1",
+ "serde",
+]
+
+[[package]]
 name = "alloy-rpc-types-engine"
 version = "0.15.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -823,6 +884,23 @@ dependencies = [
  "alloy-serde 0.15.11",
  "derive_more 2.0.1",
  "jsonwebtoken",
+ "rand 0.8.5",
+ "serde",
+ "strum 0.27.1",
+]
+
+[[package]]
+name = "alloy-rpc-types-engine"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "14796fd8574c77213802b0dc0e85886b5cb27c44e72678ab7d0a4a2d5aee79e9"
+dependencies = [
+ "alloy-consensus 1.0.20",
+ "alloy-eips 1.0.17",
+ "alloy-primitives 1.2.1",
+ "alloy-rlp",
+ "alloy-serde 1.0.17",
+ "derive_more 2.0.1",
  "rand 0.8.5",
  "serde",
  "strum 0.27.1",
@@ -883,6 +961,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "alloy-rpc-types-trace"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fbc92f9dd9e56a9edcfe0c28c0d1898a2c5281a2944d89e2b8a4effeca13823e"
+dependencies = [
+ "alloy-primitives 1.2.1",
+ "alloy-rpc-types-eth 1.0.20",
+ "alloy-serde 1.0.17",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.12",
+]
+
+[[package]]
 name = "alloy-rpc-types-txpool"
 version = "0.15.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -891,6 +983,18 @@ dependencies = [
  "alloy-primitives 1.2.1",
  "alloy-rpc-types-eth 0.15.11",
  "alloy-serde 0.15.11",
+ "serde",
+]
+
+[[package]]
+name = "alloy-rpc-types-txpool"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fadc5c919b4e8b3bdcbea2705d63dccb8ed2ce864399d005fed534eefebc8fe4"
+dependencies = [
+ "alloy-primitives 1.2.1",
+ "alloy-rpc-types-eth 1.0.20",
+ "alloy-serde 1.0.17",
  "serde",
 ]
 
@@ -1134,8 +1238,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7c506a002d77e522ccab7b7068089a16e24694ea04cb89c0bfecf3cc3603fccf"
 dependencies = [
  "alloy-json-rpc 0.15.11",
- "alloy-pubsub",
+ "alloy-pubsub 0.15.11",
  "alloy-transport 0.15.11",
+ "bytes",
+ "futures",
+ "interprocess",
+ "pin-project",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "alloy-transport-ipc"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17fe2576d9689409724f7cb737aa7fdd70674edfec4b9c3ce54f6ffac00e83ca"
+dependencies = [
+ "alloy-json-rpc 1.0.20",
+ "alloy-pubsub 1.0.20",
+ "alloy-transport 1.0.20",
  "bytes",
  "futures",
  "interprocess",
@@ -1153,8 +1277,26 @@ version = "0.15.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09ff1bb1182601fa5e7b0f8bac03dcd496441ed23859387731462b17511c6680"
 dependencies = [
- "alloy-pubsub",
+ "alloy-pubsub 0.15.11",
  "alloy-transport 0.15.11",
+ "futures",
+ "http",
+ "rustls",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "ws_stream_wasm",
+]
+
+[[package]]
+name = "alloy-transport-ws"
+version = "1.0.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4816ea8425e789057d08804452eff399204808b7b7a233ac3f7534183cae2236"
+dependencies = [
+ "alloy-pubsub 1.0.20",
+ "alloy-transport 1.0.20",
  "futures",
  "http",
  "rustls",
@@ -1791,6 +1933,7 @@ dependencies = [
  "risc0-steel",
  "risc0-zkvm",
  "serde",
+ "serde_json",
  "tokio",
  "tracing-subscriber 0.3.19",
  "url",
@@ -2743,9 +2886,13 @@ dependencies = [
 name = "executor"
 version = "0.1.0"
 dependencies = [
+ "alloy 1.0.20",
+ "anyhow",
  "axum",
  "bedrock-core",
  "dotenvy",
+ "hex",
+ "reqwest",
  "serde",
  "serde_json",
  "tokio",

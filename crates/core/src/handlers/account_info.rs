@@ -5,7 +5,7 @@ use anyhow::{Context, Result};
 use bedrock_programs::ACCOUNT_INFO_ELF;
 use risc0_ethereum_contracts::encode_seal;
 use risc0_steel::Account;
-use risc0_zkvm::ExecutorEnv;
+use risc0_zkvm::{ExecutorEnv, Receipt};
 
 use crate::handlers::prove::prove;
 use crate::models::{AccountInfoRequest, BedrockOperationType, BedrockResponse};
@@ -15,7 +15,7 @@ pub async fn handle_account_info_request(
     mut env: EthEvmEnvironment,
     data: Bytes,
     remote_prove: bool,
-) -> Result<BedrockResponse> {
+) -> Result<(BedrockResponse, Receipt)> {
     let request_info = AccountInfoRequest::abi_decode(data.as_ref())
         .context("Failed to decode AccountInfoRequest")
         .unwrap();
@@ -38,14 +38,14 @@ pub async fn handle_account_info_request(
     let receipt = prove(executor_env, ACCOUNT_INFO_ELF, remote_prove).context("Failed to prove")?;
 
     let seal = encode_seal(&receipt).context("Failed to encode seal")?;
-    let journal = receipt.journal.bytes;
+    let journal = &receipt.journal.bytes;
 
     let response = BedrockResponse {
         version: 1,
         responseType: BedrockOperationType::AccountInfo,
-        journal: Bytes::from(journal),
+        journal: Bytes::from(journal.to_vec()),
         seal: Bytes::from(seal),
     };
 
-    Ok(response)
+    Ok((response, receipt))
 }

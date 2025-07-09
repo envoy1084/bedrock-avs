@@ -29,11 +29,12 @@ RUN cargo chef cook --recipe-path recipe.json
 COPY . .
 
 # Compile just the executor binary
-RUN cargo build --release --package executor
+# RUN cargo build --release --package executor && strip target/release/executor
+RUN cargo install --path crates/executor --locked --root /out && strip /out/bin/executor
 
 # -------- Runtime Stage (distroless = tiny & secure) --------
 FROM gcr.io/distroless/cc
-COPY --from=builder /app/target/release/executor /usr/local/bin/executor
+COPY --from=builder /out/bin/executor /usr/local/bin/executor
 
 USER nonroot:nonroot
 WORKDIR /app

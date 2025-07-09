@@ -5,6 +5,7 @@ mod utils;
 
 use anyhow::{Context, Result};
 use risc0_steel::host::BlockNumberOrTag;
+use risc0_zkvm::Receipt;
 use tracing_subscriber::EnvFilter;
 
 use handlers::account_info::handle_account_info_request;
@@ -13,7 +14,7 @@ use utils::config::Config;
 use utils::env::{create_env, CreateEnvParams};
 
 #[tokio::main]
-pub async fn handle_bedrock_request(request: BedrockRequest) -> Result<BedrockResponse> {
+pub async fn handle_bedrock_request(request: BedrockRequest) -> Result<(BedrockResponse, Receipt)> {
     tracing_subscriber::fmt()
         .with_env_filter(EnvFilter::from_default_env())
         .init();

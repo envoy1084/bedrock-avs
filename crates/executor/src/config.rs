@@ -6,6 +6,8 @@ use serde::Deserialize;
 pub struct Config {
     pub host: String,
     pub port: u16,
+    pub private_key: String,
+    pub othentic_client_rpc_address: String,
 }
 
 impl Config {
@@ -19,6 +21,9 @@ impl Config {
                 .ok()
                 .and_then(|p| p.parse().ok())
                 .unwrap_or(3000),
+            private_key: env::var("EXECUTOR_PRIVATE_KEY").unwrap_or_else(|_| "0x".into()),
+            othentic_client_rpc_address: env::var("OTHENTIC_CLIENT_RPC_ADDRESS")
+                .unwrap_or_else(|_| "http://127.0.0.1:8545".into()),
         }
     }
 
