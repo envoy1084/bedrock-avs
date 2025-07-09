@@ -14,7 +14,7 @@ impl Config {
         dotenvy::dotenv().ok();
 
         Self {
-            host: env::var("HOST").unwrap_or_else(|_| "127.0.0.1".into()),
+            host: env::var("HOST").unwrap_or_else(|_| "0.0.0.0".into()),
             port: env::var("PORT")
                 .ok()
                 .and_then(|p| p.parse().ok())

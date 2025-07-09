@@ -1,0 +1,29 @@
+# Ignore build artifacts
+target/
+**/target/
+
+# Ignore Git files
+.git/
+.gitignore
+.gitattributes
+
+# Ignore local config and tools
+.DS_Store
+.env
+.env.*
+*.log
+
+# IDEs & editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore test output or temp files
+*.rs.bk
+*.tmp
+*.old
+
+# Optional: ignore readme/docs if not needed
+README.md
+docs/

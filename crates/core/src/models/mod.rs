@@ -1,22 +1,26 @@
 use alloy_sol_types::sol;
-use risc0_steel::Commitment;
+use serde::{Deserialize, Serialize};
 
 sol! {
+    #[derive(Serialize, Deserialize, Debug)]
     enum BedrockOperationType {
         AccountInfo
     }
 
+    #[derive(Serialize, Deserialize, Debug)]
     struct BedrockRequest {
         uint8 version;
         BedrockOperationType requestType;
         bytes data;
     }
 
+    #[derive(Serialize, Deserialize, Debug)]
     struct AccountInfoRequest {
         address userAddress;
         uint256 chainId;
     }
 
+    #[derive(Serialize, Deserialize, Debug)]
     struct BedrockResponse {
         uint8 version;
         BedrockOperationType responseType;
@@ -24,11 +28,20 @@ sol! {
         bytes seal;
     }
 
+    #[derive(Serialize, Deserialize, Debug)]
+    struct Commitment {
+        uint256 id;
+        bytes32 digest;
+        bytes32 configID;
+    }
+
+    #[derive(Serialize, Deserialize, Debug)]
     struct Journal {
         Commitment commitment;
         bytes data; // Encoded Data based on BedrockOperationType
     }
 
+    #[derive(Serialize, Deserialize, Debug)]
     struct AccountInfo {
         address userAddress;
         uint64 nonce;

@@ -34,6 +34,7 @@ tower-http = { version = "0.6.6", features = ["trace"] }
 
 # Bedrock Programs
 bedrock-programs = { path = "crates/programs" }
+bedrock-core = { path = "crates/core" }
 
 [profile.dev]
 opt-level = 3

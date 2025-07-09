@@ -1,4 +1,4 @@
-use crate::models::payload::{EchoPayload, EchoResponse};
+use crate::models::{payload::EchoPayload, response::EchoResponse};
 use axum::{routing::post, Json, Router};
 
 pub fn routes() -> Router {

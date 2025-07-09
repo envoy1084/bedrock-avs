@@ -4,8 +4,3 @@ use serde::{Deserialize, Serialize};
 pub struct EchoPayload {
     pub message: String,
 }
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct EchoResponse {
-    pub message: String,
-}

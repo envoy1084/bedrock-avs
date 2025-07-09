@@ -1,5 +1,5 @@
 [package]
-name = "core"
+name = "bedrock-core"
 version = "0.1.0"
 edition = "2021"
 
@@ -17,3 +17,5 @@ anyhow = { workspace = true }
 tokio = { workspace = true }
 tracing-subscriber = { workspace = true }
 url = { workspace = true }
+serde = { workspace = true }
+dotenvy = { workspace = true }
