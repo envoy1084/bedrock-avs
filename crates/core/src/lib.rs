@@ -30,11 +30,9 @@ pub async fn handle_bedrock_request(
     .await;
 
     let response = match request.requestType {
-        BedrockOperationType::AccountInfo => {
-            handle_account_info_request(env, request.data, config.remote_proving_enabled())
-                .await
-                .context("Failed to handle account info request")?
-        }
+        BedrockOperationType::AccountInfo => handle_account_info_request(env, request.data)
+            .await
+            .context("Failed to handle account info request")?,
         _ => {
             panic!("Unhandled request type");
         }

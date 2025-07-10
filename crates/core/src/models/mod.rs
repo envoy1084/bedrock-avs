@@ -11,6 +11,7 @@ sol! {
     struct BedrockRequest {
         uint8 version;
         BedrockOperationType requestType;
+        uint256 chainId;
         bytes data;
     }
 

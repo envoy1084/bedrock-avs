@@ -14,7 +14,6 @@ use crate::types::EthEvmEnvironment;
 pub async fn handle_account_info_request(
     mut env: EthEvmEnvironment,
     data: Bytes,
-    remote_prove: bool,
 ) -> Result<(BedrockResponse, Receipt)> {
     let request_info = AccountInfoRequest::abi_decode(data.as_ref())
         .context("Failed to decode AccountInfoRequest")
@@ -35,7 +34,9 @@ pub async fn handle_account_info_request(
         .build()
         .context("failed to build executor env")?;
 
-    let receipt = prove(executor_env, ACCOUNT_INFO_ELF, remote_prove).context("Failed to prove")?;
+    let receipt = prove(executor_env, ACCOUNT_INFO_ELF)
+        .await
+        .context("Failed to generate Proof")?;
 
     let seal = encode_seal(&receipt).context("Failed to encode seal")?;
     let journal = &receipt.journal.bytes;

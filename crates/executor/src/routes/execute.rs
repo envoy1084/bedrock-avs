@@ -18,12 +18,12 @@ async fn execute_task_handler(
     let request = payload.0;
 
     let config = Config::from_env();
+    let rpc_url = config.get_rpc_url(request.chainId.to());
 
     let (mut response, receipt) = handle_bedrock_request(
         request,
         bedrock_core::config::Config {
-            remote_proving: config.remote_proving,
-            rpc_url: config.rpc_url,
+            rpc_url: rpc_url,
         },
     )
     .unwrap();

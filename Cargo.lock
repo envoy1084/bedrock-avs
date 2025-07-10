@@ -1924,6 +1924,7 @@ checksum = "55248b47b0caf0546f7988906588779981c43bb1bc9d0c44087278f80cdb44ba"
 name = "bedrock-core"
 version = "0.1.0"
 dependencies = [
+ "alloy 1.0.20",
  "alloy-primitives 1.2.1",
  "alloy-sol-types",
  "anyhow",

@@ -19,3 +19,4 @@ tracing-subscriber = { workspace = true }
 url = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+alloy = { workspace = true }
