@@ -1,12 +1,11 @@
 pub mod config;
 mod handlers;
 pub mod models;
-mod types;
+pub mod types;
 mod utils;
 
 use anyhow::{Context, Result};
 use risc0_steel::host::BlockNumberOrTag;
-use risc0_zkvm::Receipt;
 use tracing_subscriber::EnvFilter;
 
 use config::Config;
@@ -14,11 +13,15 @@ use handlers::account_info::handle_account_info_request;
 use models::{BedrockOperationType, BedrockRequest, BedrockResponse};
 use utils::env::{create_env, CreateEnvParams};
 
+pub use handlers::verify_proof::verify_proof;
+
+use crate::types::ImageId;
+
 #[tokio::main]
 pub async fn handle_bedrock_request(
     request: BedrockRequest,
     config: Config,
-) -> Result<(BedrockResponse, Receipt)> {
+) -> Result<(BedrockResponse, ImageId)> {
     tracing_subscriber::fmt()
         .with_env_filter(EnvFilter::from_default_env())
         .init();

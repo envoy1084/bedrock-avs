@@ -1,20 +1,28 @@
-use alloy_primitives::Bytes;
+use alloy_primitives::{Bytes, B256};
 use alloy_sol_types::SolValue;
 
 use anyhow::{Context, Result};
-use bedrock_programs::ACCOUNT_INFO_ELF;
+use bedrock_programs::{ACCOUNT_INFO_ELF, ACCOUNT_INFO_ID};
 use risc0_ethereum_contracts::encode_seal;
 use risc0_steel::Account;
-use risc0_zkvm::{ExecutorEnv, Receipt};
+use risc0_zkvm::ExecutorEnv;
 
 use crate::handlers::prove::prove;
 use crate::models::{AccountInfoRequest, BedrockOperationType, BedrockResponse};
-use crate::types::EthEvmEnvironment;
+use crate::types::{EthEvmEnvironment, ImageId};
+
+fn u32_array_to_u8_array(input: [u32; 8]) -> [u8; 32] {
+    let mut output = [0u8; 32];
+    for (i, word) in input.iter().enumerate() {
+        output[i * 4..(i + 1) * 4].copy_from_slice(&word.to_le_bytes());
+    }
+    output
+}
 
 pub async fn handle_account_info_request(
     mut env: EthEvmEnvironment,
     data: Bytes,
-) -> Result<(BedrockResponse, Receipt)> {
+) -> Result<(BedrockResponse, ImageId)> {
     let request_info = AccountInfoRequest::abi_decode(data.as_ref())
         .context("Failed to decode AccountInfoRequest")
         .unwrap();
@@ -48,5 +56,7 @@ pub async fn handle_account_info_request(
         seal: Bytes::from(seal),
     };
 
-    Ok((response, receipt))
+    let image_id = B256::from(&u32_array_to_u8_array(ACCOUNT_INFO_ID));
+
+    Ok((response, image_id))
 }

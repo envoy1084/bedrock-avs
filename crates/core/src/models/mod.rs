@@ -30,6 +30,12 @@ sol! {
     }
 
     #[derive(Serialize, Deserialize, Debug)]
+    struct ProofOfTask {
+        BedrockResponse response;
+        bytes32 imageId;
+    }
+
+    #[derive(Serialize, Deserialize, Debug)]
     struct Commitment {
         uint256 id;
         bytes32 digest;
