@@ -2,17 +2,19 @@ version: '3.7'
 x-otnode: &otnode
   env_file:
     - .env
+  platform: linux/amd64
   build:
     context: .
     dockerfile: ./Dockerfile
 services:
   aggregator:
     <<: *otnode
-    command: [ "run", "aggregator", "--json-rpc", "--l1-chain", "holesky", "--l2-chain", "${L2:-amoy}", "--metrics", "--internal-tasks", "--p2p.datadir", "data/peerstore/aggregator" ]
+    command: [ "run", "aggregator", "--json-rpc", "--l1-chain", "holesky", "--l2-chain", "${L2_CHAIN:-amoy}", "--metrics", "--internal-tasks", "--p2p.datadir", "data/peerstore/aggregator" ]
     environment:
       - PRIVATE_KEY=${PRIVATE_KEY_AGGREGATOR:-${PRIVATE_KEY:-}}
     volumes:
       - ./data/peerstore/aggregator:/app/data/peerstore/aggregator
+    platform: linux/amd64
     ports:
       - "8545:8545"
       - "9876:9876"
@@ -21,12 +23,15 @@ services:
         ipv4_address: 10.8.0.69
   attester-1:
     <<: *otnode
-    command: [ "run", "attester", "/ip4/10.8.0.69/tcp/9876/p2p/${OTHENTIC_BOOTSTRAP_ID}", "--avs-webapi", "http://10.8.0.42", "--l1-chain", "holesky", "--l2-chain", "${L2:-amoy}", "--p2p.datadir", "data/peerstore/attester1" ]
+    command: [ "run", "attester", "/ip4/10.8.0.69/tcp/9876/p2p/${OTHENTIC_BOOTSTRAP_ID}", "--avs-webapi", "http://10.8.0.42", "--l1-chain", "holesky", "--l2-chain", "${L2_CHAIN:-amoy}", "--p2p.datadir", "data/peerstore/attester1" ]
     environment:
       - PRIVATE_KEY=${PRIVATE_KEY_ATTESTER1:-${PRIVATE_KEY_VALIDATOR1:-}}
       - TASK_PERFORMER=0x0000000000000000000000000000000000000000
+    env_file:
+      - .env
     volumes:
       - ./data/peerstore/attester1:/app/data/peerstore/attester1
+    platform: linux/amd64
     depends_on:
       aggregator:
         condition: service_started
@@ -35,12 +40,15 @@ services:
         ipv4_address: 10.8.0.2
   attester-2:
     <<: *otnode
-    command: [ "run", "attester", "/ip4/10.8.0.69/tcp/9876/p2p/${OTHENTIC_BOOTSTRAP_ID}", "--avs-webapi", "http://10.8.0.42", "--l1-chain", "holesky", "--l2-chain", "${L2:-amoy}", "--p2p.datadir", "data/peerstore/attester2" ]
+    command: [ "run", "attester", "/ip4/10.8.0.69/tcp/9876/p2p/${OTHENTIC_BOOTSTRAP_ID}", "--avs-webapi", "http://10.8.0.42", "--l1-chain", "holesky", "--l2-chain", "${L2_CHAIN:-amoy}", "--p2p.datadir", "data/peerstore/attester2" ]
     environment:
       - PRIVATE_KEY=${PRIVATE_KEY_ATTESTER2:-${PRIVATE_KEY_VALIDATOR2:-}}
       - TASK_PERFORMER=0x0000000000000000000000000000000000000000
+    env_file:
+      - .env
     volumes:
       - ./data/peerstore/attester2:/app/data/peerstore/attester2
+    platform: linux/amd64
     depends_on:
       aggregator:
         condition: service_started
@@ -49,12 +57,15 @@ services:
         ipv4_address: 10.8.0.3
   attester-3:
     <<: *otnode
-    command: [ "run", "attester", "/ip4/10.8.0.69/tcp/9876/p2p/${OTHENTIC_BOOTSTRAP_ID}", "--avs-webapi", "http://10.8.0.42", "--l1-chain", "holesky", "--l2-chain", "${L2:-amoy}", "--p2p.datadir", "data/peerstore/attester3" ]
+    command: [ "run", "attester", "/ip4/10.8.0.69/tcp/9876/p2p/${OTHENTIC_BOOTSTRAP_ID}", "--avs-webapi", "http://10.8.0.42", "--l1-chain", "holesky", "--l2-chain", "${L2_CHAIN:-amoy}", "--p2p.datadir", "data/peerstore/attester3" ]
     environment:
       - PRIVATE_KEY=${PRIVATE_KEY_ATTESTER3:-${PRIVATE_KEY_VALIDATOR3:-}}
       - TASK_PERFORMER=0x0000000000000000000000000000000000000000
+    env_file:
+      - .env
     volumes:
       - ./data/peerstore/attester3:/app/data/peerstore/attester3
+    platform: linux/amd64
     depends_on:
       aggregator:
         condition: service_started
@@ -65,9 +76,9 @@ services:
     build:
       context: .
       dockerfile: ./crates/validator/Dockerfile
-    environment:
-      - HOST=0.0.0.0
-      - PORT=4002
+    env_file:
+      - .env
+    platform: linux/amd64
     ports:
       - "4002:4002"
     networks:
@@ -79,7 +90,7 @@ services:
       dockerfile: ./crates/executor/Dockerfile
     environment:
       - OTHENTIC_CLIENT_RPC_ADDRESS=http://10.8.0.69:8545
-      - PRIVATE_KEY=${PRIVATE_KEY_PERFORMER:-${PRIVATE_KEY:-}}
+    platform: linux/amd64
     env_file:
       - .env
     ports:

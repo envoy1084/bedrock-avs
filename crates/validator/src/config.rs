@@ -14,8 +14,8 @@ impl Config {
         dotenvy::dotenv().ok();
 
         Self {
-            host: env::var("HOST").unwrap_or_else(|_| "0.0.0.0".into()),
-            port: env::var("PORT")
+            host: env::var("VALIDATOR_HOST").unwrap_or_else(|_| "0.0.0.0".into()),
+            port: env::var("VALIDATOR_PORT")
                 .ok()
                 .and_then(|p| p.parse().ok())
                 .unwrap_or(3000),

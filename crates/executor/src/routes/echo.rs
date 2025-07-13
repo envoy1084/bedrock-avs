@@ -9,6 +9,6 @@ async fn echo_handler(Json(payload): Json<EchoPayload>) -> Json<EchoResponse> {
     let payload = Json(payload);
 
     Json(EchoResponse {
-        message: format!("Echo payload received: {:?}", payload),
+        message: format!("Payload: {:?}", payload.message),
     })
 }

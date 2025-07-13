@@ -3,10 +3,10 @@ use alloy_sol_types::SolValue;
 
 use anyhow::{Context, Result};
 use bedrock_programs::{ACCOUNT_INFO_ELF, ACCOUNT_INFO_ID};
-use risc0_ethereum_contracts::encode_seal;
 use risc0_steel::Account;
-use risc0_zkvm::ExecutorEnv;
+use risc0_zkvm::serde::to_vec;
 
+use crate::config::Config;
 use crate::handlers::prove::prove;
 use crate::models::{AccountInfoRequest, BedrockOperationType, BedrockResponse};
 use crate::types::{EthEvmEnvironment, ImageId};
@@ -22,41 +22,32 @@ fn u32_array_to_u8_array(input: [u32; 8]) -> [u8; 32] {
 pub async fn handle_account_info_request(
     mut env: EthEvmEnvironment,
     data: Bytes,
+    config: Config,
 ) -> Result<(BedrockResponse, ImageId)> {
     let request_info = AccountInfoRequest::abi_decode(data.as_ref())
-        .context("Failed to decode AccountInfoRequest")
-        .unwrap();
+        .context("Failed to decode AccountInfoRequest")?;
 
-    // let mut env = env.clone();
     Account::preflight(request_info.userAddress, &mut env)
         .info()
         .await
-        .context("Unable to preflight account")
-        .unwrap();
+        .context("Unable to preflight account")?;
 
-    let input = env.into_input().await.unwrap();
+    let input = env.into_input().await?;
 
-    let executor_env = ExecutorEnv::builder()
-        .write(&input)?
-        .write(&request_info.userAddress)?
-        .build()
-        .context("failed to build executor env")?;
+    let mut stdin: Vec<u8> = Vec::new();
+    stdin.extend(bytemuck::cast_slice(&to_vec(&input)?));
+    stdin.extend(bytemuck::cast_slice(&to_vec(&request_info.userAddress)?));
 
-    let receipt = prove(executor_env, ACCOUNT_INFO_ELF)
-        .await
-        .context("Failed to generate Proof")?;
-
-    let seal = encode_seal(&receipt).context("Failed to encode seal")?;
-    let journal = &receipt.journal.bytes;
+    let (journal, seal) = prove(ACCOUNT_INFO_ELF, stdin, config).await?;
 
     let response = BedrockResponse {
         version: 1,
         responseType: BedrockOperationType::AccountInfo,
-        journal: Bytes::from(journal.to_vec()),
-        seal: Bytes::from(seal),
+        journal: journal,
+        seal: seal,
     };
 
-    let image_id = B256::from(&u32_array_to_u8_array(ACCOUNT_INFO_ID));
+    let image_id = B256::from(u32_array_to_u8_array(ACCOUNT_INFO_ID));
 
     Ok((response, image_id))
 }

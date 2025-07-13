@@ -16,3 +16,6 @@ bedrock-core = { workspace = true }
 alloy = { workspace = true }
 hex = { workspace = true }
 anyhow = { workspace = true }
+
+[dev-dependencies]
+reqwest = { workspace = true }

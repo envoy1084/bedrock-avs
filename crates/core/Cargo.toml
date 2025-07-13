@@ -20,3 +20,5 @@ url = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 alloy = { workspace = true }
+boundless-market = { version = "0.11.0" }
+bytemuck = { workspace = true }

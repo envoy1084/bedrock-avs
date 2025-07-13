@@ -27,3 +27,5 @@ target/
 # Optional: ignore readme/docs if not needed
 README.md
 docs/
+
+docker-compose.yml

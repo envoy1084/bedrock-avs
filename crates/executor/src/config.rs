@@ -1,6 +1,7 @@
 use std::{env, net::SocketAddr, sync::Arc};
 
 use anyhow::Context;
+use bedrock_core::config::ProvingMode;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -10,6 +11,8 @@ pub struct Config {
     pub private_key: String,
     pub othentic_client_rpc_address: String,
     pub alchemy_api_key: String,
+    pub proving_mode: ProvingMode,
+    pub boundless_private_key: Option<String>,
 }
 
 impl Config {
@@ -17,21 +20,51 @@ impl Config {
         // Load from `.env` file if present
         dotenvy::dotenv().ok();
 
+        let mode = env::var("PROVING_MODE").unwrap_or_else(|_| "local".into());
+
+        let proving_mode = match mode.as_str() {
+            "local" => ProvingMode::Local,
+            "bonsai" => ProvingMode::Bonsai,
+            "boundless" => ProvingMode::Boundless,
+            _ => panic!("Invalid proving mode: {}", mode),
+        };
+
+        if proving_mode == ProvingMode::Bonsai {
+            env::var("BONSAI_API_URL")
+                .context("BONSAI_API_URL is not set")
+                .unwrap();
+            env::var("BONSAI_API_KEY")
+                .context("BONSAI_API_KEY is not set")
+                .unwrap();
+        }
+
+        let mut boundless_pk = Option::None;
+
+        if proving_mode == ProvingMode::Boundless {
+            let pk = env::var("BOUNDLESS_PRIVATE_KEY")
+                .context("BOUNDLESS_PRIVATE_KEY is not set")
+                .unwrap();
+            boundless_pk = Some(pk);
+        }
+
         Self {
-            host: env::var("HOST").unwrap_or_else(|_| "0.0.0.0".into()),
-            port: env::var("PORT")
+            host: env::var("EXECUTOR_HOST").unwrap_or_else(|_| "0.0.0.0".into()),
+            port: env::var("EXECUTOR_PORT")
                 .ok()
                 .and_then(|p| p.parse().ok())
                 .unwrap_or(3000),
-            private_key: env::var("EXECUTOR_PRIVATE_KEY")
-                .context("EXECUTOR_PRIVATE_KEY is not set")
+            private_key: env::var("PRIVATE_KEY_PERFORMER")
+                .context("PRIVATE_KEY_PERFORMER is not set")
                 .unwrap(),
             othentic_client_rpc_address: env::var("OTHENTIC_CLIENT_RPC_ADDRESS")
                 .context("OTHENTIC_CLIENT_RPC_ADDRESS is not set")
                 .unwrap(),
+
             alchemy_api_key: env::var("ALCHEMY_API_KEY")
                 .context("ALCHEMY_API_KEY is not set")
                 .unwrap(),
+            proving_mode,
+            boundless_private_key: boundless_pk,
         }
     }
 

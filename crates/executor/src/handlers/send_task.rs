@@ -32,7 +32,7 @@ struct JsonRpcError {
     message: String,
 }
 
-pub async fn send_task(response: &mut BedrockResponse, proof_of_task: &mut String) -> Result<()> {
+pub async fn send_task(response: BedrockResponse, proof_of_task: String) -> Result<()> {
     let config = Config::from_env();
 
     let task_definition_id: u64 = 0;

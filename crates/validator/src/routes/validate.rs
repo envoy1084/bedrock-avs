@@ -13,8 +13,8 @@ async fn validate_task_handler(
     Json(payload): Json<ValidateTaskPayload>,
 ) -> Result<Json<ValidateTaskResponse>, impl IntoResponse> {
     let payload = Json(payload);
-    let proof = payload.0.proof_of_task;
-    let result = verify_proof(proof).await;
+    let proof_encoded = payload.0.proof_of_task;
+    let result = verify_proof(proof_encoded).await;
 
     if result == false {
         return Err((StatusCode::INTERNAL_SERVER_ERROR, "Internal Server Error"));
