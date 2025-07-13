@@ -44,6 +44,9 @@ impl Config {
             let pk = env::var("BOUNDLESS_PRIVATE_KEY")
                 .context("BOUNDLESS_PRIVATE_KEY is not set")
                 .unwrap();
+            env::var("PINATA_JWT")
+                .context("PINATA_JWT is not set")
+                .unwrap();
             boundless_pk = Some(pk);
         }
 

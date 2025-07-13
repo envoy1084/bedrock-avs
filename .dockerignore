@@ -28,4 +28,14 @@ target/
 README.md
 docs/
 
+# Ignore docker-compose file
 docker-compose.yml
+
+# Ignore vscode settings
+.vscode/
+
+# Ignore Contracts
+contracts/
+
+# Ignore Data Folder
+data/

@@ -78,18 +78,12 @@ pub async fn prove_boundless(elf: &[u8], stdin: Vec<u8>, config: Config) -> Resu
     let (request_id, expires_at) = client
         .submit_onchain(request)
         .await
-        .map_err(|e| eprintln!("Error submitting request: {:?}", e))
+        .context("Error submitting request On-Chain")
         .unwrap();
-
-    println!("Request ID: {:?}", request_id);
-    println!("Expires at: {:?}", expires_at);
 
     let (journal, seal) = client
         .wait_for_request_fulfillment(request_id, Duration::from_secs(10), expires_at)
         .await?;
-
-    println!("Journal: {:?}", journal);
-    println!("Seal: {:?}", seal);
 
     Ok((journal, seal))
 }

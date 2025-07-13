@@ -54,7 +54,6 @@ pub async fn send_task(response: BedrockResponse, proof_of_task: String) -> Resu
     let encoded_data = values.abi_encode_params();
 
     let message_hash = keccak256(&encoded_data);
-    println!("message_hash {} ", message_hash);
 
     let signature = signer.sign_hash(&message_hash).await.unwrap();
     let signature_bytes = signature.as_bytes();

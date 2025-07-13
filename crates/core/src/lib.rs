@@ -20,10 +20,6 @@ pub async fn handle_bedrock_request(
     request: BedrockRequest,
     config: Config,
 ) -> Result<(BedrockResponse, ImageId)> {
-    // tracing_subscriber::fmt()
-    //     .with_env_filter(EnvFilter::from_default_env())
-    //     .init();
-
     let env = create_env(CreateEnvParams {
         rpc_url: config.rpc_url(),
         block_number_or_tag: BlockNumberOrTag::Latest,
