@@ -1,6 +1,7 @@
 # Ignore build artifacts
 target/
 **/target/
+data/
 
 # Ignore Git files
 .git/
@@ -31,11 +32,5 @@ docs/
 # Ignore docker-compose file
 docker-compose.yml
 
-# Ignore vscode settings
-.vscode/
-
 # Ignore Contracts
 contracts/
-
-# Ignore Data Folder
-data/
