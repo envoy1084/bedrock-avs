@@ -3,7 +3,7 @@ use alloy::{
     sol_types::SolValue,
 };
 use bedrock_core::models::{
-    AccountInfo, AccountInfoRequest, BedrockOperationType, BedrockRequest, BedrockResponse, Journal,
+    AccountInfo, AccountInfoRequest, BedrockOperationType, BedrockRequest, Journal, ProofOfTask,
 };
 use reqwest::Client;
 
@@ -30,12 +30,10 @@ async fn main() {
         .await
         .unwrap();
 
-    let res = response.json::<BedrockResponse>().await.unwrap();
+    let res = response.json::<ProofOfTask>().await.unwrap();
 
-    println!("Response: {:?}", res);
-
-    let journal = Journal::abi_decode(&res.journal).unwrap();
+    let journal = Journal::abi_decode(&res.response.journal).unwrap();
     let account_info = AccountInfo::abi_decode(&journal.data).unwrap();
 
-    println!("Account info: {:?}", account_info);
+    println!("Account info: {:#?}", account_info);
 }
