@@ -13,6 +13,7 @@ pub struct Config {
     pub alchemy_api_key: String,
     pub proving_mode: ProvingMode,
     pub boundless_private_key: Option<String>,
+    pub boundless_rpc_url: Option<String>,
 }
 
 impl Config {
@@ -20,7 +21,9 @@ impl Config {
         // Load from `.env` file if present
         dotenvy::dotenv().ok();
 
-        let mode = env::var("PROVING_MODE").unwrap_or_else(|_| "local".into());
+        let mode = env::var("PROVING_MODE")
+            .unwrap_or("local".into())
+            .to_lowercase();
 
         let proving_mode = match mode.as_str() {
             "local" => ProvingMode::Local,
@@ -30,32 +33,37 @@ impl Config {
         };
 
         if proving_mode == ProvingMode::Bonsai {
-            env::var("BONSAI_API_URL")
+            // Check that BONSAI_API_URL and BONSAI_API_KEY are set if proving mode is Bonsai
+            assert!(env::var("BONSAI_API_URL")
                 .context("BONSAI_API_URL is not set")
-                .unwrap();
-            env::var("BONSAI_API_KEY")
+                .is_ok());
+            assert!(env::var("BONSAI_API_KEY")
                 .context("BONSAI_API_KEY is not set")
-                .unwrap();
+                .is_ok());
         }
 
-        let mut boundless_pk = Option::None;
+        let mut boundless_private_key = Option::None;
+        let mut boundless_rpc_url = Option::None;
 
         if proving_mode == ProvingMode::Boundless {
+            // Make sure BOUNDLESS_PRIVATE_KEY and PINATA_JWT are set if proving mode is Boundless
             let pk = env::var("BOUNDLESS_PRIVATE_KEY")
                 .context("BOUNDLESS_PRIVATE_KEY is not set")
                 .unwrap();
             env::var("PINATA_JWT")
                 .context("PINATA_JWT is not set")
                 .unwrap();
-            boundless_pk = Some(pk);
+            boundless_rpc_url = Some(env::var("BOUNDLESS_RPC_URL").unwrap());
+            boundless_private_key = Some(pk);
         }
 
         Self {
-            host: env::var("EXECUTOR_HOST").unwrap_or_else(|_| "0.0.0.0".into()),
+            host: env::var("EXECUTOR_HOST").unwrap_or("0.0.0.0".into()),
             port: env::var("EXECUTOR_PORT")
                 .ok()
                 .and_then(|p| p.parse().ok())
-                .unwrap_or(3000),
+                .context("EXECUTOR_PORT is not set")
+                .unwrap(),
             private_key: env::var("PRIVATE_KEY_PERFORMER")
                 .context("PRIVATE_KEY_PERFORMER is not set")
                 .unwrap(),
@@ -67,7 +75,8 @@ impl Config {
                 .context("ALCHEMY_API_KEY is not set")
                 .unwrap(),
             proving_mode,
-            boundless_private_key: boundless_pk,
+            boundless_private_key,
+            boundless_rpc_url,
         }
     }
 

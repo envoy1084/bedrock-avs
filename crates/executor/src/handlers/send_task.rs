@@ -2,7 +2,7 @@ use crate::config::Config;
 
 use alloy::{
     hex::{self, encode},
-    primitives::keccak256,
+    primitives::{keccak256, Bytes},
     signers::{
         k256::{ecdsa::SigningKey, elliptic_curve::generic_array::GenericArray},
         local::PrivateKeySigner,
@@ -17,7 +17,7 @@ use serde::Deserialize;
 use serde_json::json;
 
 #[allow(dead_code)]
-#[derive(Deserialize)]
+#[derive(Deserialize, Debug)]
 struct JsonRpcResponse {
     jsonrpc: String,
     result: Option<serde_json::Value>,
@@ -35,14 +35,14 @@ struct JsonRpcError {
 pub async fn send_task(response: BedrockResponse, proof_of_task: String) -> Result<()> {
     let config = Config::from_env();
 
-    let task_definition_id: u64 = 0;
+    let task_definition_id: i32 = 0;
 
     let decoded_key = hex::decode(&config.private_key).unwrap();
     let signing_key = SigningKey::from_bytes(GenericArray::from_slice(&decoded_key)).unwrap();
     let signer = PrivateKeySigner::from_signing_key(signing_key);
 
     let performer_address = signer.address();
-    let result = response.abi_encode();
+    let result = Bytes::from(response.abi_encode());
 
     let values = (
         proof_of_task.to_string(),
@@ -84,6 +84,8 @@ pub async fn send_task(response: BedrockResponse, proof_of_task: String) -> Resu
         .unwrap();
 
     let rpc_response: JsonRpcResponse = response.json().await.unwrap();
+
+    tracing::debug!("RPC response: {:?}", rpc_response);
 
     if let Some(error) = rpc_response.error {
         return Err(anyhow::anyhow!("RPC error: {:?}", error));

@@ -13,7 +13,6 @@ async fn main() {
 
     let account_info_req = AccountInfoRequest {
         userAddress: address!("0x9A36a8EDAF9605F7D4dDC72F4D81463fb6f841d8"),
-        chainId: U256::from(11155111),
     }
     .abi_encode();
 

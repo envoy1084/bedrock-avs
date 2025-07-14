@@ -5,7 +5,8 @@ pub struct EchoPayload {
     pub message: String,
 }
 
+#[allow(non_snake_case)]
 #[derive(Serialize, Deserialize, Debug)]
 pub struct ValidateTaskPayload {
-    pub proof_of_task: String,
+    pub proofOfTask: String,
 }

@@ -24,9 +24,11 @@ pub async fn handle_account_info_request(
     data: Bytes,
     config: Config,
 ) -> Result<(BedrockResponse, ImageId)> {
+    tracing::info!("Handling AccountInfo request");
     let request_info = AccountInfoRequest::abi_decode(data.as_ref())
         .context("Failed to decode AccountInfoRequest")?;
 
+    tracing::info!("Preflighting account: {:?}", request_info.userAddress);
     Account::preflight(request_info.userAddress, &mut env)
         .info()
         .await
@@ -38,7 +40,9 @@ pub async fn handle_account_info_request(
     stdin.extend(bytemuck::cast_slice(&to_vec(&input)?));
     stdin.extend(bytemuck::cast_slice(&to_vec(&request_info.userAddress)?));
 
+    tracing::info!("Start Generating proof");
     let (journal, seal) = prove(ACCOUNT_INFO_ELF, stdin, config).await?;
+    tracing::info!("Proof generated successfully");
 
     let response = BedrockResponse {
         version: 1,

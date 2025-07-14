@@ -34,3 +34,6 @@ docker-compose.yml
 
 # Ignore Contracts
 contracts/
+
+# Ignore Othentic Directories
+.othentic/

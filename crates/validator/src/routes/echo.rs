@@ -6,6 +6,7 @@ pub fn routes() -> Router {
 }
 
 async fn echo_handler(Json(payload): Json<EchoPayload>) -> Json<EchoResponse> {
+    tracing::info!("Handling echo request");
     let payload = Json(payload);
 
     Json(EchoResponse {

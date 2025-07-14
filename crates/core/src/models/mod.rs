@@ -18,7 +18,6 @@ sol! {
     #[derive(Serialize, Deserialize, Debug)]
     struct AccountInfoRequest {
         address userAddress;
-        uint256 chainId;
     }
 
     #[derive(Serialize, Deserialize, Debug)]

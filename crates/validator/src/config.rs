@@ -1,5 +1,6 @@
 use std::{env, net::SocketAddr, sync::Arc};
 
+use anyhow::Context;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -14,11 +15,12 @@ impl Config {
         dotenvy::dotenv().ok();
 
         Self {
-            host: env::var("VALIDATOR_HOST").unwrap_or_else(|_| "0.0.0.0".into()),
+            host: env::var("VALIDATOR_HOST").unwrap_or("0.0.0.0".into()),
             port: env::var("VALIDATOR_PORT")
                 .ok()
                 .and_then(|p| p.parse().ok())
-                .unwrap_or(3000),
+                .context("VALIDATOR_PORT is not set")
+                .unwrap(),
         }
     }
 

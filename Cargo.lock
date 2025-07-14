@@ -2563,6 +2563,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
  "tracing-subscriber 0.3.19",
  "url",
 ]
@@ -2783,9 +2784,9 @@ dependencies = [
 
 [[package]]
 name = "boundless-market"
-version = "0.11.0"
+version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbbcd8220a3c1ae1740ee7f4df3c78512dc8798ad05308c596aac4844d124087"
+checksum = "d13339eb1dc53dcd3abc25a39a87ccbdafc5261519333684c46205d2dc27dbbe"
 dependencies = [
  "alloy 1.0.20",
  "alloy-chains",

@@ -5,5 +5,6 @@ pub fn routes() -> Router {
 }
 
 async fn handler() -> &'static str {
+    tracing::info!("Handling health check request");
     "ok"
 }

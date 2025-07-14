@@ -20,17 +20,24 @@ pub async fn handle_bedrock_request(
     request: BedrockRequest,
     config: Config,
 ) -> Result<(BedrockResponse, ImageId)> {
+    tracing::info!(
+        "Creating Ethereum Environment with RPC URL: {:?} and Block: {:?}",
+        config.rpc_url(),
+        BlockNumberOrTag::Latest
+    );
     let env = create_env(CreateEnvParams {
         rpc_url: config.rpc_url(),
         block_number_or_tag: BlockNumberOrTag::Latest,
     })
     .await;
+    tracing::info!("Ethereum Environment created successfully");
 
     let response = match request.requestType {
         BedrockOperationType::AccountInfo => {
             handle_account_info_request(env, request.data, config).await?
         }
         _ => {
+            tracing::error!("Unhandled request type");
             panic!("Unhandled request type");
         }
     };

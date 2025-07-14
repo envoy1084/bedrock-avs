@@ -41,15 +41,25 @@ pub async fn verify_proof(proof_encoded: String) -> bool {
 
     let mut verified = false;
 
+    tracing::info!("Calling RiscZeroVerifier.verify");
+    tracing::debug!(
+        "RiscZeroVerifier.verify journalDigest: {:?}",
+        journal_digest
+    );
+    tracing::debug!("RiscZeroVerifier.verify seal: {:?}", seal);
+    tracing::debug!("RiscZeroVerifier.verify image_id: {:?}", image_id);
     let res = risc0_verifier
         .verify(seal, image_id, journal_digest)
         .call()
         .await;
 
     match res {
-        Ok(_) => verified = true,
+        Ok(_) => {
+            tracing::info!("RiscZeroVerifier.verify success");
+            verified = true;
+        }
         Err(e) => {
-            eprintln!("Error verifying proof: {:?}", e);
+            tracing::error!("Error verifying proof: {:?}", e);
         }
     }
 
